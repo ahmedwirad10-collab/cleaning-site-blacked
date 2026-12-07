@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-28">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NezeDese Cleaning Services | Exclusive in DHA</title>
+<link rel="icon" href="images/logo.png">
+<!-- Tailwind CSS (needs internet) -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13"></script>
+<style type="text/tailwindcss">
+  /* Palette taken from the logo: black, gold, white */
+  @theme { --color-ivory:#FFFFFF; --color-gold:#F6B862; --color-ink:#000000; }
+  /* Reusable glassmorphism and button styles */
+  @utility glass { @apply bg-ink/65 backdrop-blur-xl border border-gold/40 rounded-3xl shadow-xl shadow-ink/40; }
+  @utility btn { @apply inline-block rounded-full bg-gold text-ink font-bold px-6 py-3 shadow-lg transition hover:-translate-y-1; }
+  @keyframes move { to { transform:translateX(-50%) } }
+</style>
+</head>
+<body class="bg-ink text-ivory font-sans overflow-x-hidden">
+
+<!-- Fixed background photo -->
+<div class="fixed inset-0 -z-10 bg-[url(images/background.jpg)] bg-cover bg-[position:75%_center]"></div>
+<div class="fixed inset-0 -z-10 bg-ink/50"></div>
+
+<!-- Navigation -->
+<nav class="glass fixed top-3 inset-x-3 z-20 flex items-center justify-between px-5 py-3">
+  <a href="#" class="flex items-center gap-3"><img src="images/logo.png" alt="Neze Dese logo" class="size-14"><b class="text-lg text-gold tracking-widest">NEZEDESE</b></a>
+  <div class="flex items-center gap-6">
+    <a class="hidden sm:block" href="#services">Services</a>
+    <a class="hidden sm:block" href="#work">Our Work</a>
+    <a class="btn book" href="#book">Book Us</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="min-h-screen flex items-center px-4 sm:px-[6%] pt-24 pb-10">
+  <div class="glass max-w-xl p-8 sm:p-10">
+    <img src="images/logo.png" alt="" class="size-32 mb-6">
+    <h1 class="text-4xl sm:text-6xl font-extrabold leading-tight mb-5">Spotless spaces, every time.</h1>
+    <p class="leading-7 mb-7">Neze Dese cleans houses, offices, cinema halls, auditoriums and every place you need, with a uniformed team and professional machines.</p>
+    <a class="btn book" href="#book">Book Us on WhatsApp</a>
+  </div>
+</header>
+
+<!-- Moving banner -->
+<div class="overflow-hidden whitespace-nowrap bg-gold text-ink py-4 font-extrabold tracking-widest" aria-label="Exclusive in DHA">
+  <div id="track" class="inline-flex animate-[move_20s_linear_infinite] motion-reduce:animate-none" aria-hidden="true"></div>
+</div>
+
+<!-- Services -->
+<section id="services" class="px-4 sm:px-[6%] py-20 text-center">
+  <h2 class="glass reveal inline-block px-8 py-3 text-3xl font-bold text-gold mb-10">What We Clean</h2>
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="glass reveal tilt p-6"><h3 class="text-xl font-bold text-gold mb-2">🏠 Houses</h3><p>Deep cleaning of floors, carpets, sofas and post-construction dust.</p></div>
+    <div class="glass reveal tilt p-6"><h3 class="text-xl font-bold text-gold mb-2">🏢 Offices</h3><p>Workspaces, lobbies, glass and floor scrubbing.</p></div>
+    <div class="glass reveal tilt p-6"><h3 class="text-xl font-bold text-gold mb-2">🎬 Cinemas &amp; Halls</h3><p>Seating, carpets and floors in large venues.</p></div>
+    <div class="glass reveal tilt p-6"><h3 class="text-xl font-bold text-gold mb-2">✨ Everywhere Else</h3><p>Shops, schools, restaurants and more. Just ask.</p></div>
+  </div>
+</section>
+
+<!-- Our work (cards are built by the script below) -->
+<section id="work" class="px-4 sm:px-[6%] py-20 text-center">
+  <h2 class="glass reveal inline-block px-8 py-3 text-3xl font-bold text-gold mb-10">Our Work</h2>
+  <div id="gallery" class="grid gap-8 md:grid-cols-2 items-start"></div>
+</section>
+
+<!-- Booking -->
+<section id="book" class="px-4 py-20 text-center">
+  <div class="glass reveal max-w-2xl mx-auto p-10">
+    <h2 class="text-3xl font-bold text-gold mb-4">Ready for a cleaner space?</h2>
+    <p class="mb-7">Send us a message and tell us what needs cleaning.</p>
+    <a class="btn book" href="#book">Book Us on WhatsApp</a>
+  </div>
+</section>
+
+<footer class="bg-ink border-t border-gold text-gold p-6 text-center font-semibold">© 2026 Neze Dese · Exclusive in DHA</footer>
+
+<script>
+const WHATSAPP = "";   // EDIT: e.g. "923096235789" (country code, no + or spaces)
+
+// EDIT descriptions here: [image, title, description]
+const WORK = [
+  ["house", "Residential Homes", "Our team and floor machines on site at a modern house."],
+  ["apartments", "Apartment Block", "Crew on site at a multi-storey red brick building."],
+  ["tower", "High-Rise Tower", "Vacuums and mopping equipment ready at a tall arched building."],
+  ["office", "Glass Office Buildings", "Scrubber and extraction machines for large floor areas."],
+  ["energy", "Punjab Energy Department", "Our team at the building while construction work was under way."],
+  ["institute", "Hospitals and Commercial Buildings", "Crew and floor equipment at the Cancer Care Clinic."],
+  ["cinema", "7D Cinema", "Our team at an immersive wildlife cinema."],
+  ["auditorium", "Masood Sadiq Auditorium", "Uniformed crew outside a large auditorium."]
+];
+gallery.innerHTML = WORK.map(([img, title, text]) => `
+  <article class="glass reveal tilt p-3">
+    <img class="w-full rounded-2xl" src="images/${img}.jpg" alt="${title}" loading="lazy">
+    <h3 class="text-xl font-bold text-gold mt-4">${title}</h3>
+    <p class="px-3 pt-1 pb-3">${text}</p>
+  </article>`).join("");
+
+const all = s => document.querySelectorAll(s);
+track.innerHTML = '<span class="pr-10">★ EXCLUSIVE IN DHA</span>'.repeat(16);
+
+if (WHATSAPP) all('.book').forEach(a => {
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello Neze Dese, I want to book a cleaning service.")}`;
+  a.target = "_blank";
+});
+
+// Fade in on scroll
+all('.reveal').forEach(el => new IntersectionObserver(([x], io) => {
+  if (x.isIntersecting) { el.animate([{opacity:0, translate:'0 50px'}, {opacity:1, translate:'0 0'}], 800); io.disconnect(); }
+}).observe(el));
+
+// 3D tilt follows the mouse
+all('.tilt').forEach(c => {
+  c.onmousemove = e => {
+    const r = c.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = `perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`;
+  };
+  c.onmouseleave = () => c.style.transform = "";
+});
+</script>
+</body>
+</html>
